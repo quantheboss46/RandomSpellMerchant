@@ -49,6 +49,17 @@ namespace RandomSpellMerchantPatcher
 
             bool isSpellLvl = Settings.Value.IsSpellLvl;
 
+            static void CheckChance(int chance, string name)
+            {
+                if (chance < 0 || chance > 100)
+                    throw new ArgumentOutOfRangeException(name, chance, "Expected a percentage from 0 through 100.");
+            }
+            CheckChance(commonChanceNone, nameof(commonChanceNone));
+            CheckChance(rareChanceNone, nameof(rareChanceNone));
+            CheckChance(veryRareChanceNone, nameof(veryRareChanceNone));
+            if (numOfRollMag < 1 || lvlMult < 1)
+                throw new ArgumentException("Overall Roll Multiplier and Spell Tier Roll Divisor must both be positive.");
+
             // Spell mod plugin checks.
             // The patcher only adds spell tome editor IDs from a mod section if one of that section's plugins is loaded.
             // If your plugin name is different, change it here and leave the spell lists lower down the same.
@@ -139,11 +150,10 @@ namespace RandomSpellMerchantPatcher
                 "MerchantSolitudeBitsAndPieces",
                 "MerchantRiftenPawnedPrawnChest",
                 "MerchantMarkarthArnleifandSonsChest",
-                "MerchantFalkreathGrayPineGoodsChest",
 
             };
 
-            // College of Winterhold sellers. These chests get their school specialist list three times.
+            // College of Winterhold sellers. These chests get their school specialist list twice.
             // If one of these editor IDs is off in your load order, only update it here.
 
             string[] courtWizardEditorIDs =
@@ -2362,7 +2372,6 @@ namespace RandomSpellMerchantPatcher
             {
                 "MAG_SpellTomeFieryGrasp",
                 "MAG_SpellTomeFreezingGrasp",
-                "MAG_SpellTomeIceStorm",
                 "MAG_SpellTomeIcySpear",
                 "MAG_SpellTomeIncinerate",
                 "MAG_SpellTomeThunderbolt",
@@ -2451,6 +2460,7 @@ namespace RandomSpellMerchantPatcher
             };
             string[] mysticismIllusion50CommonEditorIDs =
             {
+                "MAG_SpellTomeRally",
                 "MAG_SpellTomeCommand",
                 "MAG_SpellTomeHush",
                 "MAG_SpellTomePacify",
@@ -2498,7 +2508,6 @@ namespace RandomSpellMerchantPatcher
             string[] mysticismIllusion100CommonEditorIDs =
             {
                 "MAG_SpellTomeQuietude",
-                "MAG_SpellTomeRally",
                 // Add spell tome BOOK editor IDs here.
             };
             string[] mysticismIllusion100RareEditorIDs =
@@ -2566,6 +2575,7 @@ namespace RandomSpellMerchantPatcher
             };
             string[] mysticismRestoration50CommonEditorIDs =
             {
+                "MAG_SpellTomeCircleofLife",
                 "MAG_SpellTomeGreaterHealing",
                 "MAG_SpellTomeRadiantSunbeam",
                 "MAG_SpellTomeRadiantTouch",
@@ -2575,6 +2585,7 @@ namespace RandomSpellMerchantPatcher
             };
             string[] mysticismRestoration50RareEditorIDs =
             {
+                "MAG_SpellTomeCloseGreaterWounds",
                 "MAG_SpellTomeRapidRegeneration",
                 "MAG_SpellTomeAttunement",
                 "MAG_SpellTomeCircleofStrength",
@@ -2603,7 +2614,6 @@ namespace RandomSpellMerchantPatcher
                 "MAG_SpellTomeBreathofLife",
                 "MAG_SpellTomeBreathofLife",
                 "MAG_SpellTomeCircleofProtection",
-                "MAG_SpellTomeCloseGreaterWounds",
                 "MAG_SpellTomeCureDisease",
                 "MAG_SpellTomeReflectiveLight",
                 "MAG_SpellTomeWallofSunlight",
@@ -2620,7 +2630,6 @@ namespace RandomSpellMerchantPatcher
             };
             string[] mysticismRestoration100CommonEditorIDs =
             {
-                "MAG_SpellTomeCircleofLife",
                 "MAG_SpellTomeMarasEmbrace",
                 "MAG_SpellTomeSolarFlare",
                 "MAG_SpellTomeStendarrsMercy",
@@ -3213,7 +3222,6 @@ namespace RandomSpellMerchantPatcher
             string[] apocalypseConjuration75CommonEditorIDs =
             {
                 
-                "WB_C075_ConjureHerne_Book",
                 "WB_C075_MonarchMark_Book",
                 "WB_C075_OathboundGuardian_Book",
                 "WB_C075_ConjureXivilaiLord_Book"
@@ -3247,7 +3255,6 @@ namespace RandomSpellMerchantPatcher
                 "WB_C100_ConjureKyrkrim_Book",
                 "WB_C100_ConjureDremoraAssassin_Book",
                 "WB_C100_ConjureBattlemage_Book",
-                "WB_C100_BanishLiving_Book",
             
             };
             string[] apocalypseConjuration100VeryRareEditorIDs =
@@ -5108,12 +5115,12 @@ namespace RandomSpellMerchantPatcher
 
             string[] triumvirateVampireAlteration25EditorIDs =
             {
-                    "TVR_Shadow_A050_Book_ShadowDance",
+                // Add vampire Alteration spell tome BOOK editor IDs here.
             };
 
             string[] triumvirateVampireAlteration50EditorIDs =
             {
-                // Add vampire Alteration spell tome BOOK editor IDs here.
+                    "TVR_Shadow_A050_Book_ShadowDance",
             };
 
             string[] triumvirateVampireAlteration75EditorIDs =
@@ -5559,7 +5566,6 @@ namespace RandomSpellMerchantPatcher
             string[] lostGrimoireDestruction25CommonEditorIDs =
             {
                 "GRIM_BOOK_DES25_BurnDown",
-                "GRIM_BOOK_DES25_CracklingStatic",
                 "GRIM_BOOK_DES25_ElectricField",
                 "GRIM_BOOK_DES25_IcicleSeed",
                 "GRIM_BOOK_DES25_IcyVeil",
@@ -9924,7 +9930,7 @@ namespace RandomSpellMerchantPatcher
             int allSpells75VeryRareRolls = NumberOfRollGetter(allSpells75VeryRare, lvlMult, numOfRollMag);
             int allSpells100VeryRareRolls = NumberOfRollGetter(allSpells100VeryRare, lvlMult, numOfRollMag);
 
-            // Specialist rolls. College vendors use these too, but each College vendor gets their specialty list 3 times.
+            // Specialist rolls. College vendors use these too, but each College vendor gets their specialty list twice.
 
             // Alteration.
 
@@ -10149,7 +10155,6 @@ namespace RandomSpellMerchantPatcher
                 alteration50Common,
                 alteration50Rare,
                 alteration50VeryRare,
-                alteration75Common,
                 alteration00CommonRolls,
                 alteration00RareRolls,
                 alteration00VeryRareRolls,
@@ -10158,17 +10163,18 @@ namespace RandomSpellMerchantPatcher
                 alteration25VeryRareRolls,
                 alteration50CommonRolls,
                 alteration50RareRolls,
-                alteration50VeryRareRolls,
-                alteration75CommonRolls);
+                alteration50VeryRareRolls);
 
             AddExpertRolls(
                 alterationExpert,
+                alteration75Common,
                 alteration75Rare,
                 alteration75VeryRare,
                 alteration100Common,
                 alteration100Rare,
                 alteration100VeryRare,
 
+                alteration75CommonRolls,
                 alteration75RareRolls,
                 alteration75VeryRareRolls,
                 alteration100CommonRolls,
@@ -10188,7 +10194,6 @@ namespace RandomSpellMerchantPatcher
                 conjuration50Common,
                 conjuration50Rare,
                 conjuration50VeryRare,
-                conjuration75Common,
                 conjuration00CommonRolls,
                 conjuration00RareRolls,
                 conjuration00VeryRareRolls,
@@ -10197,17 +10202,18 @@ namespace RandomSpellMerchantPatcher
                 conjuration25VeryRareRolls,
                 conjuration50CommonRolls,
                 conjuration50RareRolls,
-                conjuration50VeryRareRolls,
-                conjuration75CommonRolls);
+                conjuration50VeryRareRolls);
 
             AddExpertRolls(
                 conjurationExpert,
+                conjuration75Common,
                 conjuration75Rare,
                 conjuration75VeryRare,
                 conjuration100Common,
                 conjuration100Rare,
                 conjuration100VeryRare,
 
+                conjuration75CommonRolls,
                 conjuration75RareRolls,
                 conjuration75VeryRareRolls,
                 conjuration100CommonRolls,
@@ -10227,7 +10233,6 @@ namespace RandomSpellMerchantPatcher
                 destruction50Common,
                 destruction50Rare,
                 destruction50VeryRare,
-                destruction75Common,
                 destruction00CommonRolls,
                 destruction00RareRolls,
                 destruction00VeryRareRolls,
@@ -10236,17 +10241,18 @@ namespace RandomSpellMerchantPatcher
                 destruction25VeryRareRolls,
                 destruction50CommonRolls,
                 destruction50RareRolls,
-                destruction50VeryRareRolls,
-                destruction75CommonRolls);
+                destruction50VeryRareRolls);
 
             AddExpertRolls(
                 destructionExpert,
+                destruction75Common,
                 destruction75Rare,
                 destruction75VeryRare,
                 destruction100Common,
                 destruction100Rare,
                 destruction100VeryRare,
 
+                destruction75CommonRolls,
                 destruction75RareRolls,
                 destruction75VeryRareRolls,
                 destruction100CommonRolls,
@@ -10266,7 +10272,6 @@ namespace RandomSpellMerchantPatcher
                 illusion50Common,
                 illusion50Rare,
                 illusion50VeryRare,
-                illusion75Common,
                 illusion00CommonRolls,
                 illusion00RareRolls,
                 illusion00VeryRareRolls,
@@ -10275,17 +10280,18 @@ namespace RandomSpellMerchantPatcher
                 illusion25VeryRareRolls,
                 illusion50CommonRolls,
                 illusion50RareRolls,
-                illusion50VeryRareRolls,
-                illusion75CommonRolls);
+                illusion50VeryRareRolls);
 
             AddExpertRolls(
                 illusionExpert,
+                illusion75Common,
                 illusion75Rare,
                 illusion75VeryRare,
                 illusion100Common,
                 illusion100Rare,
                 illusion100VeryRare,
 
+                illusion75CommonRolls,
                 illusion75RareRolls,
                 illusion75VeryRareRolls,
                 illusion100CommonRolls,
@@ -10305,7 +10311,6 @@ namespace RandomSpellMerchantPatcher
                 restoration50Common,
                 restoration50Rare,
                 restoration50VeryRare,
-                restoration75Common,
                 restoration00CommonRolls,
                 restoration00RareRolls,
                 restoration00VeryRareRolls,
@@ -10314,17 +10319,18 @@ namespace RandomSpellMerchantPatcher
                 restoration25VeryRareRolls,
                 restoration50CommonRolls,
                 restoration50RareRolls,
-                restoration50VeryRareRolls,
-                restoration75CommonRolls);
+                restoration50VeryRareRolls);
 
             AddExpertRolls(
                 restorationExpert,
+                restoration75Common,
                 restoration75Rare,
                 restoration75VeryRare,
                 restoration100Common,
                 restoration100Rare,
                 restoration100VeryRare,
 
+                restoration75CommonRolls,
                 restoration75RareRolls,
                 restoration75VeryRareRolls,
                 restoration100CommonRolls,
@@ -10453,14 +10459,24 @@ namespace RandomSpellMerchantPatcher
                 talvasDestruction75Rolls,
                 talvasDestruction100Rolls);
 
-             AddGenralMerchantRolls(
+            // Only populated lists can produce stock or consume a general store roll.
+            int GeneralRolls(LeveledItem pool, int target) =>
+                commonChanceNone == 100 || pool.Entries == null || pool.Entries.Count == 0 ? 0 :
+                (int)Math.Ceiling(target / ((100 - commonChanceNone) / 100.0));
+            int general00 = GeneralRolls(allSpells00Common, 3);
+            int general25 = GeneralRolls(allSpells25Common, 2);
+            int general50 = GeneralRolls(allSpells50Common, 1);
+            if (general00 + general25 + general50 > byte.MaxValue)
+                throw new ArgumentException("General store rolls exceed 255. Lower Common Chance of No Tome or set it to 100 to suppress Common stock.");
+
+            AddGenralMerchantRolls(
                 genralMerchantSpecialist,
                 allSpells00Common,
                 allSpells25Common,
                 allSpells50Common,
-                (int)Math.Ceiling(3 / ((100 - commonChanceNone) / 100.0)),
-                (int)Math.Ceiling(2 / ((100 - commonChanceNone) / 100.0)),
-                (int)Math.Ceiling(1 / ((100 - commonChanceNone) / 100.0)));
+                general00,
+                general25,
+                general50);
 
             // Add generated lists to merchant chests.
 
@@ -10521,12 +10537,12 @@ namespace RandomSpellMerchantPatcher
                 AddContainerListRolls(genralMerchantChest, genralMerchantSpecialist, 1);
             }
 
-            // College sellers. Each gets 3x their specialty list.
+            // College sellers. Each gets two specialist and two matching high-tier lists.
             // This does not add the general court wizard list unless you manually add it below.
 
-            AddSpecialtyToCollegeSellers(state, collegeDestructionSellerEditorIDs, destructionSpecialist, 2, alterationExpert);
-            AddSpecialtyToCollegeSellers(state, collegeAlterationSellerEditorIDs, alterationSpecialist, 2, conjurationExpert);
-            AddSpecialtyToCollegeSellers(state, collegeConjurationSellerEditorIDs, conjurationSpecialist, 2, destructionExpert);
+            AddSpecialtyToCollegeSellers(state, collegeDestructionSellerEditorIDs, destructionSpecialist, 2, destructionExpert);
+            AddSpecialtyToCollegeSellers(state, collegeAlterationSellerEditorIDs, alterationSpecialist, 2, alterationExpert);
+            AddSpecialtyToCollegeSellers(state, collegeConjurationSellerEditorIDs, conjurationSpecialist, 2, conjurationExpert);
             AddSpecialtyToCollegeSellers(state, collegeIllusionSellerEditorIDs, illusionSpecialist, 2, illusionExpert);
             AddSpecialtyToCollegeSellers(state, collegeRestorationSellerEditorIDs, restorationSpecialist, 2, restorationExpert);
 
@@ -10650,6 +10666,7 @@ namespace RandomSpellMerchantPatcher
 
             // Final release summary. These values are expected averages from RSM's generated rolls.
             // They report the RSM contribution; existing non-RSM container items are not included.
+            Console.WriteLine("Nominal RSM tome copies per restock, assuming all rolls eligible. Fixed chances only. Skill globals, existing stock and duplicate titles can change actual results.");
             PrintAverageInventory(
                 "Court wizard base inventory (Farengar and other court wizards). Each court wizard gets this base list plus one school specialty list:",
                 ("00 all spells Common", allSpells00CommonRolls, commonChanceNone, 1),
@@ -10670,9 +10687,9 @@ namespace RandomSpellMerchantPatcher
 
             PrintAverageInventory(
                 "General merchant inventory:",
-                ("00 all spells Common", (int)Math.Ceiling(3 / ((100 - commonChanceNone) / 100.0)), commonChanceNone, 1),
-                ("25 all spells Common", (int)Math.Ceiling(2 / ((100 - commonChanceNone) / 100.0)), commonChanceNone, 1),
-                ("50 all spells Common", (int)Math.Ceiling(1 / ((100 - commonChanceNone) / 100.0)), commonChanceNone, 1));
+                ("00 all spells Common", general00, commonChanceNone, 1),
+                ("25 all spells Common", general25, commonChanceNone, 1),
+                ("50 all spells Common", general50, commonChanceNone, 1));
 
             PrintAverageInventory(
                 "Alteration specialist list (one copy):",
@@ -10685,7 +10702,7 @@ namespace RandomSpellMerchantPatcher
                 ("50 Alteration Common", alteration50CommonRolls, commonChanceNone, 1),
                 ("50 Alteration Rare", alteration50RareRolls, rareChanceNone, 1),
                 ("50 Alteration Very Rare", alteration50VeryRareRolls, veryRareChanceNone, 1),
-                ("75 Alteration Common", alteration75CommonRolls, commonChanceNone, 1),
+                ("75 Alteration Common", alteration75CommonRolls, commonChanceNone, 0),
                 ("75 Alteration Rare", alteration75RareRolls, rareChanceNone, 0),
                 ("75 Alteration Very Rare", alteration75VeryRareRolls, veryRareChanceNone, 0),
                 ("100 Alteration Common", alteration100CommonRolls, commonChanceNone, 0),
@@ -10703,7 +10720,7 @@ namespace RandomSpellMerchantPatcher
                 ("50 Conjuration Common", conjuration50CommonRolls, commonChanceNone, 1),
                 ("50 Conjuration Rare", conjuration50RareRolls, rareChanceNone, 1),
                 ("50 Conjuration Very Rare", conjuration50VeryRareRolls, veryRareChanceNone, 1),
-                ("75 Conjuration Common", conjuration75CommonRolls, commonChanceNone, 1),
+                ("75 Conjuration Common", conjuration75CommonRolls, commonChanceNone, 0),
                 ("75 Conjuration Rare", conjuration75RareRolls, rareChanceNone, 0),
                 ("75 Conjuration Very Rare", conjuration75VeryRareRolls, veryRareChanceNone, 0),
                 ("100 Conjuration Common", conjuration100CommonRolls, commonChanceNone, 0),
@@ -10721,7 +10738,7 @@ namespace RandomSpellMerchantPatcher
                 ("50 Destruction Common", destruction50CommonRolls, commonChanceNone, 1),
                 ("50 Destruction Rare", destruction50RareRolls, rareChanceNone, 1),
                 ("50 Destruction Very Rare", destruction50VeryRareRolls, veryRareChanceNone, 1),
-                ("75 Destruction Common", destruction75CommonRolls, commonChanceNone, 1),
+                ("75 Destruction Common", destruction75CommonRolls, commonChanceNone, 0),
                 ("75 Destruction Rare", destruction75RareRolls, rareChanceNone, 0),
                 ("75 Destruction Very Rare", destruction75VeryRareRolls, veryRareChanceNone, 0),
                 ("100 Destruction Common", destruction100CommonRolls, commonChanceNone, 0),
@@ -10739,7 +10756,7 @@ namespace RandomSpellMerchantPatcher
                 ("50 Illusion Common", illusion50CommonRolls, commonChanceNone, 1),
                 ("50 Illusion Rare", illusion50RareRolls, rareChanceNone, 1),
                 ("50 Illusion Very Rare", illusion50VeryRareRolls, veryRareChanceNone, 1),
-                ("75 Illusion Common", illusion75CommonRolls, commonChanceNone, 1),
+                ("75 Illusion Common", illusion75CommonRolls, commonChanceNone, 0),
                 ("75 Illusion Rare", illusion75RareRolls, rareChanceNone, 0),
                 ("75 Illusion Very Rare", illusion75VeryRareRolls, veryRareChanceNone, 0),
                 ("100 Illusion Common", illusion100CommonRolls, commonChanceNone, 0),
@@ -10757,7 +10774,7 @@ namespace RandomSpellMerchantPatcher
                 ("50 Restoration Common", restoration50CommonRolls, commonChanceNone, 1),
                 ("50 Restoration Rare", restoration50RareRolls, rareChanceNone, 1),
                 ("50 Restoration Very Rare", restoration50VeryRareRolls, veryRareChanceNone, 1),
-                ("75 Restoration Common", restoration75CommonRolls, commonChanceNone, 1),
+                ("75 Restoration Common", restoration75CommonRolls, commonChanceNone, 0),
                 ("75 Restoration Rare", restoration75RareRolls, rareChanceNone, 0),
                 ("75 Restoration Very Rare", restoration75VeryRareRolls, veryRareChanceNone, 0),
                 ("100 Restoration Common", restoration100CommonRolls, commonChanceNone, 0),
@@ -10765,7 +10782,7 @@ namespace RandomSpellMerchantPatcher
                 ("100 Restoration Very Rare", restoration100VeryRareRolls, veryRareChanceNone, 0));
 
             PrintAverageInventory(
-                "Alteration Expert lists (Collage seller):",
+                "Alteration Expert lists (college seller):",
                 ("00 Alteration Common", alteration00CommonRolls, commonChanceNone, 2),
                 ("00 Alteration Rare", alteration00RareRolls, rareChanceNone, 2),
                 ("00 Alteration Very Rare", alteration00VeryRareRolls, veryRareChanceNone, 2),
@@ -10776,11 +10793,11 @@ namespace RandomSpellMerchantPatcher
                 ("50 Alteration Rare", alteration50RareRolls, rareChanceNone, 2),
                 ("50 Alteration Very Rare", alteration50VeryRareRolls, veryRareChanceNone, 2),
                 ("75 Alteration Common", alteration75CommonRolls, commonChanceNone, 2),
-                ("75 Alteration Rare", alteration75RareRolls, rareChanceNone, 1),
-                ("75 Alteration Very Rare", alteration75VeryRareRolls, veryRareChanceNone, 1),
-                ("100 Alteration Common", alteration100CommonRolls, commonChanceNone, 1),
-                ("100 Alteration Rare", alteration100RareRolls, rareChanceNone, 1),
-                ("100 Alteration Very Rare", alteration100VeryRareRolls, veryRareChanceNone, 1));
+                ("75 Alteration Rare", alteration75RareRolls, rareChanceNone, 2),
+                ("75 Alteration Very Rare", alteration75VeryRareRolls, veryRareChanceNone, 2),
+                ("100 Alteration Common", alteration100CommonRolls, commonChanceNone, 2),
+                ("100 Alteration Rare", alteration100RareRolls, rareChanceNone, 2),
+                ("100 Alteration Very Rare", alteration100VeryRareRolls, veryRareChanceNone, 2));
 
             PrintAverageInventory(
                 "Conjuration Expert lists (college seller):",
@@ -10794,11 +10811,11 @@ namespace RandomSpellMerchantPatcher
                 ("50 Conjuration Rare", conjuration50RareRolls, rareChanceNone, 2),
                 ("50 Conjuration Very Rare", conjuration50VeryRareRolls, veryRareChanceNone, 2),
                 ("75 Conjuration Common", conjuration75CommonRolls, commonChanceNone, 2),
-                ("75 Conjuration Rare", conjuration75RareRolls, rareChanceNone, 1),
-                ("75 Conjuration Very Rare", conjuration75VeryRareRolls, veryRareChanceNone, 1),
-                ("100 Conjuration Common", conjuration100CommonRolls, commonChanceNone, 1),
-                ("100 Conjuration Rare", conjuration100RareRolls, rareChanceNone, 1),
-                ("100 Conjuration Very Rare", conjuration100VeryRareRolls, veryRareChanceNone, 1));
+                ("75 Conjuration Rare", conjuration75RareRolls, rareChanceNone, 2),
+                ("75 Conjuration Very Rare", conjuration75VeryRareRolls, veryRareChanceNone, 2),
+                ("100 Conjuration Common", conjuration100CommonRolls, commonChanceNone, 2),
+                ("100 Conjuration Rare", conjuration100RareRolls, rareChanceNone, 2),
+                ("100 Conjuration Very Rare", conjuration100VeryRareRolls, veryRareChanceNone, 2));
 
             PrintAverageInventory(
                 "Destruction Expert lists (college seller):",
@@ -10812,11 +10829,11 @@ namespace RandomSpellMerchantPatcher
                 ("50 Destruction Rare", destruction50RareRolls, rareChanceNone, 2),
                 ("50 Destruction Very Rare", destruction50VeryRareRolls, veryRareChanceNone, 2),
                 ("75 Destruction Common", destruction75CommonRolls, commonChanceNone, 2),
-                ("75 Destruction Rare", destruction75RareRolls, rareChanceNone, 1),
-                ("75 Destruction Very Rare", destruction75VeryRareRolls, veryRareChanceNone, 1),
-                ("100 Destruction Common", destruction100CommonRolls, commonChanceNone, 1),
-                ("100 Destruction Rare", destruction100RareRolls, rareChanceNone, 1),
-                ("100 Destruction Very Rare", destruction100VeryRareRolls, veryRareChanceNone, 1));
+                ("75 Destruction Rare", destruction75RareRolls, rareChanceNone, 2),
+                ("75 Destruction Very Rare", destruction75VeryRareRolls, veryRareChanceNone, 2),
+                ("100 Destruction Common", destruction100CommonRolls, commonChanceNone, 2),
+                ("100 Destruction Rare", destruction100RareRolls, rareChanceNone, 2),
+                ("100 Destruction Very Rare", destruction100VeryRareRolls, veryRareChanceNone, 2));
 
             PrintAverageInventory(
                 "Illusion Expert lists (college seller):",
@@ -10830,11 +10847,11 @@ namespace RandomSpellMerchantPatcher
                 ("50 Illusion Rare", illusion50RareRolls, rareChanceNone, 2),
                 ("50 Illusion Very Rare", illusion50VeryRareRolls, veryRareChanceNone, 2),
                 ("75 Illusion Common", illusion75CommonRolls, commonChanceNone, 2),
-                ("75 Illusion Rare", illusion75RareRolls, rareChanceNone, 1),
-                ("75 Illusion Very Rare", illusion75VeryRareRolls, veryRareChanceNone, 1),
-                ("100 Illusion Common", illusion100CommonRolls, commonChanceNone, 1),
-                ("100 Illusion Rare", illusion100RareRolls, rareChanceNone, 1),
-                ("100 Illusion Very Rare", illusion100VeryRareRolls, veryRareChanceNone, 1));
+                ("75 Illusion Rare", illusion75RareRolls, rareChanceNone, 2),
+                ("75 Illusion Very Rare", illusion75VeryRareRolls, veryRareChanceNone, 2),
+                ("100 Illusion Common", illusion100CommonRolls, commonChanceNone, 2),
+                ("100 Illusion Rare", illusion100RareRolls, rareChanceNone, 2),
+                ("100 Illusion Very Rare", illusion100VeryRareRolls, veryRareChanceNone, 2));
 
             PrintAverageInventory(
                 "Restoration Expert lists (college seller):",
@@ -10848,14 +10865,14 @@ namespace RandomSpellMerchantPatcher
                 ("50 Restoration Rare", restoration50RareRolls, rareChanceNone, 2),
                 ("50 Restoration Very Rare", restoration50VeryRareRolls, veryRareChanceNone, 2),
                 ("75 Restoration Common", restoration75CommonRolls, commonChanceNone, 2),
-                ("75 Restoration Rare", restoration75RareRolls, rareChanceNone, 1),
-                ("75 Restoration Very Rare", restoration75VeryRareRolls, veryRareChanceNone, 1),
-                ("100 Restoration Common", restoration100CommonRolls, commonChanceNone, 1),
-                ("100 Restoration Rare", restoration100RareRolls, rareChanceNone, 1),
-                ("100 Restoration Very Rare", restoration100VeryRareRolls, veryRareChanceNone, 1));
+                ("75 Restoration Rare", restoration75RareRolls, rareChanceNone, 2),
+                ("75 Restoration Very Rare", restoration75VeryRareRolls, veryRareChanceNone, 2),
+                ("100 Restoration Common", restoration100CommonRolls, commonChanceNone, 2),
+                ("100 Restoration Rare", restoration100RareRolls, rareChanceNone, 2),
+                ("100 Restoration Very Rare", restoration100VeryRareRolls, veryRareChanceNone, 2));
         
             PrintAverageInventory(
-                "Vampire specialty:",
+                "Vampire specialty (one copy):",
                 ("00 Vampire", vampireAlteration00Rolls + vampireConjuration00Rolls + vampireDestruction00Rolls + vampireIllusion00Rolls + vampireRestoration00Rolls, commonChanceNone, 1),
                 ("25 Vampire", vampireAlteration25Rolls + vampireConjuration25Rolls + vampireDestruction25Rolls + vampireIllusion25Rolls + vampireRestoration25Rolls, commonChanceNone, 1),
                 ("50 Vampire", vampireAlteration50Rolls + vampireConjuration50Rolls + vampireDestruction50Rolls + vampireIllusion50Rolls + vampireRestoration50Rolls, commonChanceNone, 1),
@@ -10863,7 +10880,7 @@ namespace RandomSpellMerchantPatcher
                 ("100 Vampire", vampireAlteration100Rolls + vampireConjuration100Rolls + vampireDestruction100Rolls + vampireIllusion100Rolls + vampireRestoration100Rolls, commonChanceNone, 1));
 
             PrintAverageInventory(
-                "Vampire Hunter specialty:",
+                "Vampire Hunter specialty (one copy):",
                 ("00 Vampire Hunter", vampireHunterRestoration00Rolls, commonChanceNone, 1),
                 ("25 Vampire Hunter", vampireHunterRestoration25Rolls, commonChanceNone, 1),
                 ("50 Vampire Hunter", vampireHunterRestoration50Rolls, commonChanceNone, 1),
@@ -10871,12 +10888,35 @@ namespace RandomSpellMerchantPatcher
                 ("100 Vampire Hunter", vampireHunterRestoration100Rolls, commonChanceNone, 1));
 
             PrintAverageInventory(
-                "Talvas specialty:",
+                "Talvas specialty (one copy):",
                 ("00 Talvas", talvasAlteration00Rolls + talvasConjuration00Rolls + talvasDestruction00Rolls, commonChanceNone, 1),
                 ("25 Talvas", talvasAlteration25Rolls + talvasConjuration25Rolls + talvasDestruction25Rolls, commonChanceNone, 1),
                 ("50 Talvas", talvasAlteration50Rolls + talvasConjuration50Rolls + talvasDestruction50Rolls, commonChanceNone, 1),
                 ("75 Talvas", talvasAlteration75Rolls + talvasConjuration75Rolls + talvasDestruction75Rolls, commonChanceNone, 1),
                 ("100 Talvas", talvasAlteration100Rolls + talvasConjuration100Rolls + talvasDestruction100Rolls, commonChanceNone, 1));
+
+            // Read generated parent references and quantities, including repeated chest entries.
+            var generated = state.PatchMod.LeveledItems.ToDictionary(x => x.FormKey);
+            foreach (var seller in state.PatchMod.Containers)
+            {
+                if (seller.Items == null) continue;
+                double nominal = 0;
+                bool hasParent = false;
+                foreach (var slot in seller.Items)
+                {
+                    if (!generated.TryGetValue(slot.Item.Item.FormKey, out var parent) ||
+                        !parent.Flags.HasFlag(LeveledItem.Flag.UseAll) || parent.Entries == null) continue;
+                    hasParent = true;
+                    foreach (var roll in parent.Entries)
+                    {
+                        if (roll.Data is not { } data || !generated.TryGetValue(data.Reference.FormKey, out var pool) ||
+                            pool.Entries == null || pool.Entries.Count == 0) continue;
+                        nominal += (double)slot.Item.Count * data.Count * (1.0 - pool.ChanceNone.Value);
+                    }
+                }
+                if (hasParent)
+                    Console.WriteLine($"RSM nominal {seller.EditorID}: {nominal:0.00}");
+            }
         }
 
 
@@ -11022,6 +11062,8 @@ namespace RandomSpellMerchantPatcher
                     continue;
                 }
 
+                if (list.Entries.Count >= byte.MaxValue)
+                    throw new InvalidOperationException($"More than 255 entries in {list.EditorID}. Split the spell pool.");
                 list.Entries.Add(new LeveledItemEntry()
                 {
                     Data = new LeveledItemEntryData()
@@ -11041,6 +11083,8 @@ namespace RandomSpellMerchantPatcher
         private static void AddListRolls(LeveledItem parentList, LeveledItem childList, int count)
         {
             parentList.Entries ??= new ExtendedList<LeveledItemEntry>();
+            if (count < 0 || count > byte.MaxValue - parentList.Entries.Count)
+                throw new InvalidOperationException($"More than 255 entries in {parentList.EditorID}. Lower Overall Roll Multiplier.");
 
             for (int i = 0; i < count; i++)
             {
@@ -11058,17 +11102,20 @@ namespace RandomSpellMerchantPatcher
 
         private static void AddExpertRolls(
             LeveledItem specialistList,
+            LeveledItem spell75Common,
             LeveledItem spell75Rare,
             LeveledItem spell75VeryRare,
             LeveledItem spell100Common,
             LeveledItem spell100Rare,
             LeveledItem spell100VeryRare,
+            int spell75CommonRolls,
             int spell75RareRolls,
             int spell75VeryRareRolls,
             int spell100CommonRolls,
             int spell100RareRolls,
             int spell100VeryRareRolls)
         {
+            AddListRolls(specialistList, spell75Common, spell75CommonRolls);
             AddListRolls(specialistList, spell75Rare, spell75RareRolls);
             AddListRolls(specialistList, spell75VeryRare, spell75VeryRareRolls);
             AddListRolls(specialistList, spell100Common, spell100CommonRolls);
@@ -11101,7 +11148,6 @@ namespace RandomSpellMerchantPatcher
             LeveledItem spell50Common,
             LeveledItem spell50Rare,
             LeveledItem spell50VeryRare,
-            LeveledItem spell75Common,
             int spell00CommonRolls,
             int spell00RareRolls,
             int spell00VeryRareRolls,
@@ -11110,8 +11156,7 @@ namespace RandomSpellMerchantPatcher
             int spell25VeryRareRolls,
             int spell50CommonRolls,
             int spell50RareRolls,
-            int spell50VeryRareRolls,
-            int spell75CommonRolls)
+            int spell50VeryRareRolls)
         {
             AddListRolls(specialistList, spell00Common, spell00CommonRolls);
             AddListRolls(specialistList, spell00Rare, spell00RareRolls);
@@ -11287,6 +11332,8 @@ namespace RandomSpellMerchantPatcher
                 numberOfRoll /= lvlMult * 4.0;
             }
 
+            if (numberOfRoll >= 256)
+                throw new InvalidOperationException($"More than 255 rolls for {list.EditorID}. Lower Overall Roll Multiplier.");
             int roundedRolls = (int)Math.Floor(numberOfRoll);
 
             return Math.Max(1, roundedRolls);
@@ -11306,7 +11353,7 @@ namespace RandomSpellMerchantPatcher
                     ((100.0 - entry.ChanceNone) / 100.0);
 
                 Console.WriteLine(
-                    $"{entry.Label} will have {averageBooks:0.00} books on average.");
+                    $"{entry.Label} nominal copies: {averageBooks:0.00}");
             }
         }
 
